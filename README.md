@@ -37,6 +37,7 @@ revision_2026/
 │   ├── holdout.py             persistence of the screen in 2025 and 2026
 │   ├── fix_city_layer.py      replaces the misplaced Shadegan town polygon by the town's WorldCover built-up cluster
 │   ├── strategy.py            decision-tree strategy layer and scenarios S1–S4
+│   ├── strategy_uncertainty.py  the 500 threshold draws of domain_screen.py carried through the S1 decision tree
 │   ├── sensitivity_compare_vector.py   cross-tabulation of the habitat-sensitivity map (vector, digitized in QGIS)
 │   │                          with the screen, the strategy layer and the archived buffer proxy
 │   ├── sensitivity_map.py     earlier colour-threshold digitization of the same map (superseded; kept for the record)
@@ -63,6 +64,7 @@ python revision_2026/python/domain_screen.py
 python revision_2026/python/holdout.py
 python revision_2026/python/fix_city_layer.py
 python revision_2026/python/strategy.py
+python revision_2026/python/strategy_uncertainty.py
 python revision_2026/python/sensitivity_compare_vector.py work/sensitivity_2011_clean.gpkg
 python revision_2026/python/figures.py
 ```
@@ -84,6 +86,28 @@ Python ≥ 3.10 with `numpy`, `scipy`, `pandas`, `matplotlib`, `tifffile` and `p
 | Study-area polygon | This repository (`revision_2026/data`) |
 | Planning layers digitized from the 2011 Shadegan Wetland integrated management plan (sub-basin, protected area, hydrological zones, rivers, railways, cities, counties) and the digitized habitat-sensitivity map | Not redistributed (source restrictions). Available from the corresponding author on reasonable request, with permission of the Khuzestan Department of Environment. The scripts document exactly how they were used. |
 | Archived priority exports (five GeoTIFFs, 2025) | Available from the corresponding author |
+
+### Metadata of the non-public planning layers
+
+Shapefiles supplied with the 2011 integrated management plan project (Department of Environment, Conservation of Iranian Wetlands Project, UNDP/GEF) and used in `prepare_inputs.py`. Coordinate systems were read from the `.prj` files; layers without a `.prj` have geographic WGS 84 coordinates.
+
+| File | Content | Geometry | Features | Coordinate system |
+|---|---|---|---|---|
+| `hozejarahi` | Shadegan hydrological sub-basin (study area) | polygon | 1 | Lambert Conformal Conic (Iran) |
+| `hefazatshode` | Protected area | polygon | 2 | UTM zone 39N |
+| `abeshirin` | Freshwater zone of the plan | polygon | 1 | WGS 84 (no .prj) |
+| `labeabeshur` | Brackish zone of the plan | polygon | 1 | WGS 84 (no .prj) |
+| `mahshrbound` | Labelled "Mahshahr boundary"; geometrically identical to `labeabeshur` | polygon | 1 | WGS 84 (no .prj) |
+| `jazromad` | Intertidal zone of the plan | polygon | 1 | WGS 84 (no .prj) |
+| `labeabeshur2` | National layer of brackish wetlands (34 sites; only Shadegan intersects the study area) | polygon | 34 | WGS 84 |
+| `darya` | Sea | polygon | 1 | WGS 84 (no .prj) |
+| `karoonriver` | Karun River | line | 5 | WGS 84 |
+| `otherrivers` | Other rivers and channels, including the Jarrahi | line | 110 | WGS 84 |
+| `railways` | Railways | line | 56 | WGS 84 |
+| `shahrha` | City outlines (record 1, Shadegan town, is misplaced; see `fix_city_layer.py`) | polygon | 8 | WGS 84 (no .prj) |
+| `shahrestanbnd` | Counties (Bandar Mahshahr, Shadegan, Abadan) | polygon | 3 | Lambert Conformal Conic (Iran) |
+| `abadanbnd`, `shadegnbnd` | County boundaries of Abadan and Shadegan | polygon | 1 each | Lambert Conformal Conic (Iran) |
+| `sensitivity_2011_clean.gpkg` | Habitat-sensitivity map (plan Appendix 2), digitized by the first author; field `level` 1 low – 4 very high | polygon | 29 | UTM zone 39N |
 
 Contact: Sanaz Shuli — sanazshuli@gmail.com
 

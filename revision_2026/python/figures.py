@@ -255,3 +255,47 @@ def fig_workflow():
 
 if __name__ == '__main__':
     fig_study_area(); fig_workflow(); print('ok2')
+
+
+# ---------- habitat-sensitivity map vs archived buffer proxy (reviewer 3, comment 5) ----------
+def fig_sensitivity():
+    from matplotlib.patches import PathPatch
+    from matplotlib.path import Path as MPath
+    import importlib.util, sys as _s
+    from scipy import ndimage
+    spec = importlib.util.spec_from_file_location('scv', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sensitivity_compare_vector.py'))
+    src = open(spec.origin).read(); src = src[:src.index('o = np.load(R')]          # reader functions only
+    ns = {'__file__': spec.origin}; exec(src, ns)
+    from shpread import utm_inverse
+    feats = ns['read_gpkg_polygons'](R + 'sensitivity_2011_clean.gpkg')
+    SEN = {4: ('Very high', '#6e1f0a'), 3: ('High', '#c9531c'), 2: ('Medium', '#f0a742'), 1: ('Low', '#f7e3a1')}
+    L = np.load(R + 'layers_raster.npz')
+    samp = (DX * 111.32, DX * 111.32 * np.cos(np.deg2rad(30.8)))
+    dist = lambda m: ndimage.distance_transform_edt(~m, sampling=samp)
+    fresh = L['abeshirin'] | L['karoonriver'] | L['otherrivers']
+    p_high = (dist(L['hefazatshode']) <= 0.5) | (dist(fresh) <= 1.0)
+    p_med = (L['jazromad'] | (dist(L['labeabeshur2']) <= 0.5)) & ~p_high
+    proxy = np.where(p_high, 3, np.where(p_med, 2, 1)).astype(float); proxy[~AOI] = np.nan
+    fig = plt.figure(figsize=(W2, 92 * MM)); gs = fig.add_gridspec(1, 2, wspace=0.12)
+    ax = fig.add_subplot(gs[0]); basemap(ax)
+    for lev in (1, 2, 3, 4):
+        for level, polys in feats:
+            if level != lev: continue
+            for rings in polys:                      # compound path: holes stay open
+                verts, codes = [], []
+                for q in rings:
+                    ll = np.column_stack(utm_inverse(q[:, 0], q[:, 1], 39))
+                    verts += list(ll) + [ll[0]]; codes += [MPath.MOVETO] + [MPath.LINETO] * (len(ll) - 1) + [MPath.CLOSEPOLY]
+                ax.add_patch(PathPatch(MPath(verts, codes), facecolor=SEN[lev][1], edgecolor=EDGE, linewidth=0.25, zorder=2))
+    ax.set_xlim(EXT[0], EXT[1]); ax.set_ylim(EXT[2], EXT[3])
+    outlines(ax, True); label(ax, 'a')
+    ax2 = fig.add_subplot(gs[1]); basemap(ax2, scalebar=False)
+    show(ax2, proxy, ListedColormap(['#f7e3a1', '#f0a742', '#c9531c']), 0.5, 3.5); outlines(ax2, True); label(ax2, 'b')
+    ax2.set_yticklabels([])
+    h1 = [patch(SEN[l][1], SEN[l][0]) for l in (4, 3, 2, 1)]
+    h2 = [patch(c, n) for c, n in (('#c9531c', 'High'), ('#f0a742', 'Medium'), ('#f7e3a1', 'Low'))]
+    p1, p2 = ax.get_position(), ax2.get_position()
+    fig.legend(handles=h1, loc='upper center', bbox_to_anchor=(p1.x0 + p1.width / 2, 0.08), ncol=4, frameon=False, title='Management-plan sensitivity (2011)', title_fontsize=7)
+    fig.legend(handles=h2, loc='upper center', bbox_to_anchor=(p2.x0 + p2.width / 2, 0.08), ncol=3, frameon=False, title='Archived three-level buffer proxy', title_fontsize=7)
+    plt.subplots_adjust(bottom=0.2)
+    save(fig, 'Fig_A1_sensitivity_map_vs_proxy', 'Habitat-sensitivity map of the 2011 plan and the archived buffer proxy')

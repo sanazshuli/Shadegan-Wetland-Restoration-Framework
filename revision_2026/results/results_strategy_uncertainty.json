@@ -1,0 +1,70 @@
+{
+ "draws": 500,
+ "ranges": {
+  "occ": [
+   15,
+   35
+  ],
+  "f_dry": [
+   0.1,
+   0.3
+  ],
+  "slope": [
+   -0.01,
+   -0.002
+  ],
+  "veg": [
+   0.15,
+   0.25
+  ],
+  "f_wet": [
+   0.7,
+   0.9
+  ]
+ },
+ "S1_base_km2": {
+  "Water management": 459.1,
+  "Re-vegetation": 15.0,
+  "Pollution control": 177.6,
+  "Conservation": 282.4,
+  "Monitoring": 2440.2
+ },
+ "area_km2_mean_and_95CI": {
+  "Water management": [
+   446.7,
+   191.9,
+   825.1
+  ],
+  "Re-vegetation": [
+   14.8,
+   6.1,
+   30.8
+  ],
+  "Pollution control": [
+   177.9,
+   176.6,
+   178.9
+  ],
+  "Conservation": [
+   270.8,
+   210.5,
+   335.3
+  ],
+  "Monitoring": [
+   2464.1,
+   2113.7,
+   2716.9
+  ]
+ },
+ "cells_same_class_ge80pct": 84.8,
+ "cells_same_class_ge95pct": 77.7,
+ "modal_equals_S1_pct": 97.3,
+ "S1_cells_keeping_class_ge80pct_by_class": {
+  "Water management": 52.7,
+  "Re-vegetation": 45.7,
+  "Pollution control": 99.7,
+  "Conservation": 76.6,
+  "Monitoring": 90.9
+ },
+ "domain_km2": 3374.3
+}
