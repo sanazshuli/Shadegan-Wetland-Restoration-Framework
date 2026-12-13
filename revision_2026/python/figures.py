@@ -199,11 +199,13 @@ def fig_study_area():
     lines(ax, 'otherrivers', '#2166ac', 0.6, '-', z=4)
     lines(ax, 'railways', '#000000', 0.8, (0, (4, 1.5)), z=4)
     sug = np.load(R + 'sugarcane_candidate.npy')
-    ax.contourf(np.flipud(sug.astype(float)), [0.5, 1.5], colors='none', hatches=['xxxx'], extent=CEXT, origin='lower', zorder=5)
-    ax.contour(np.flipud(sug.astype(float)), [0.5], colors='k', linewidths=0.4, extent=CEXT, origin='lower', zorder=5)
-    for rec in L['shahrha'][0]:
+    # rows run north to south; CEXT maps row 0 to the top edge (same convention as outlines())
+    ax.contourf(sug.astype(float), [0.5, 1.5], colors='none', hatches=['xxxx'], extent=CEXT, zorder=5)
+    ax.contour(sug.astype(float), [0.5], colors='k', linewidths=0.4, extent=CEXT, zorder=5)
+    for i, rec in enumerate(L['shahrha'][0]):
         for p in rec:
-            c = p.mean(0)
+            # record 1 (Shadegan) is misplaced in the source layer; mark the town at its built-up centre (fix_city_layer.py)
+            c = np.array([48.664, 30.651]) if i == 1 else p.mean(0)
             if EXT[0] < c[0] < EXT[1] and EXT[2] < c[1] < EXT[3]:
                 ax.plot(*c, marker='s', ms=3.2, mfc='white', mec='k', mew=0.7, zorder=6)
     ax.set_xlim(EXT[0], EXT[1]); ax.set_ylim(EXT[2] - 0.08, EXT[3]); ax.set_aspect(ASPECT)
