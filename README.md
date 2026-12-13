@@ -8,7 +8,7 @@ It contains two parts:
 
 | Folder | Content |
 |---|---|
-| [`revision_2026/`](revision_2026) | **Current analysis.** Earth Engine scripts, Python code, result tables and figures of the revised manuscript (November 2026). |
+| [`revision_2026/`](revision_2026) | **Current analysis.** Earth Engine scripts, Python code, result tables and figures of the revised manuscript (November–December 2026). |
 | [`archive_2025_submission/`](archive_2025_submission) and the files in the repository root (`scripts/`, `notebooks/`, `data/`, `*.png`) | **Archived workflow** of the original submission (2025). Kept unchanged so that the audit can be checked. See the corrections listed below before using any of it. |
 
 ## Corrections to the archived workflow
@@ -35,8 +35,11 @@ revision_2026/
 │   ├── trends.py              Theil–Sen slopes, bootstrap and leave-one-year-out ranges (no p-values)
 │   ├── domain_screen.py       wetland domain, revised screen, Monte Carlo threshold analysis (500 draws), scale
 │   ├── holdout.py             persistence of the screen in 2025 and 2026
+│   ├── fix_city_layer.py      replaces the misplaced Shadegan town polygon by the town's WorldCover built-up cluster
 │   ├── strategy.py            decision-tree strategy layer and scenarios S1–S4
-│   ├── sensitivity_map.py     digitization of the management-plan habitat-sensitivity map and cross-tabulation
+│   ├── sensitivity_compare_vector.py   cross-tabulation of the habitat-sensitivity map (vector, digitized in QGIS)
+│   │                          with the screen, the strategy layer and the archived buffer proxy
+│   ├── sensitivity_map.py     earlier colour-threshold digitization of the same map (superseded; kept for the record)
 │   ├── figures.py             journal figures (PDF, 600-dpi TIFF, PNG)
 │   └── shpread.py, tiffread.py, tiffread2.py   readers and projections (no GDAL needed)
 ├── results/                   all numbers reported in the manuscript (CSV / JSON)
@@ -58,12 +61,15 @@ python revision_2026/python/analyse_versions.py
 python revision_2026/python/trends.py
 python revision_2026/python/domain_screen.py
 python revision_2026/python/holdout.py
+python revision_2026/python/fix_city_layer.py
 python revision_2026/python/strategy.py
-python revision_2026/python/sensitivity_map.py work/p-45.png   # page image of the plan's Appendix 2, 300 dpi
+python revision_2026/python/sensitivity_compare_vector.py work/sensitivity_2011_clean.gpkg
 python revision_2026/python/figures.py
 ```
 
-`results/` is written into the working folder. Running the scripts on the exports used for the manuscript reproduces the files in `revision_2026/results/` exactly, with one exception. Rasterizing the shapefiles in `prepare_inputs.py` can differ by single cells from the rasters used for the manuscript, which shifts strategy-class areas by at most about 5 km² (0.2% of the wetland domain).
+`results/` is written into the working folder. Running the scripts on the exports used for the manuscript reproduces the files in `revision_2026/results/`. The strategy and sensitivity-map results (`results_strategy_scenarios.json`, `results_sensitivity_map_comparison_vector.json`) and `figures/Fig_strategy_scenarios.*` come from a complete rerun of `prepare_inputs.py`, `fix_city_layer.py`, `strategy.py` and `sensitivity_compare_vector.py` on 13 December 2026, and all strategy numbers in the manuscript are taken from that run.
+
+The habitat-sensitivity map (Appendix 2 of the plan) was georeferenced and digitized by the first author in QGIS 3.44: first-order polynomial on four intersections of the map's 50-km UTM grid; classes extracted from the legend colours; line and label pixels assigned to the nearest class; legend swatches removed and slivers < 0.2 km² merged (29 polygons, 4,996 km²). An independent check at five sharp features gave a root mean square error of 211 m (range 110–309 m). `sensitivity_map.py` and `results_sensitivity_map_comparison.json` document an earlier colour-threshold digitization that is no longer used in the manuscript.
 
 ### Software
 

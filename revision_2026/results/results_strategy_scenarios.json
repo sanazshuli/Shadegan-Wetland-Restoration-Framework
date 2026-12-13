@@ -1,53 +1,53 @@
 {
  "S1 Baseline (3-km stressor buffer)": {
-  "Water management": 459.2,
+  "Water management": 459.1,
   "Re-vegetation": 15.0,
-  "Pollution control": 172.7,
-  "Conservation": 277.2,
-  "Monitoring": 2450.2
+  "Pollution control": 177.6,
+  "Conservation": 282.4,
+  "Monitoring": 2440.2
  },
  "S2 Environmental-flow allocation": {
-  "Water management": 401.8,
+  "Water management": 401.7,
   "Re-vegetation": 15.0,
-  "Pollution control": 172.7,
-  "Conservation": 334.5,
-  "Monitoring": 2450.2
+  "Pollution control": 177.6,
+  "Conservation": 339.8,
+  "Monitoring": 2440.2
  },
  "S3a Effective pollution control (no buffer)": {
   "Water management": 498.6,
   "Re-vegetation": 15.3,
   "Pollution control": 0.0,
-  "Conservation": 277.2,
-  "Monitoring": 2583.2
+  "Conservation": 282.4,
+  "Monitoring": 2577.9
  },
  "S3b Weak pollution control (5-km buffer)": {
-  "Water management": 428.5,
-  "Re-vegetation": 15.0,
-  "Pollution control": 270.3,
-  "Conservation": 277.2,
-  "Monitoring": 2383.3
+  "Water management": 428.6,
+  "Re-vegetation": 14.4,
+  "Pollution control": 278.4,
+  "Conservation": 282.4,
+  "Monitoring": 2370.5
  },
  "S4 Conservation-first": {
-  "Water management": 459.2,
+  "Water management": 459.1,
   "Re-vegetation": 15.0,
-  "Pollution control": 172.0,
-  "Conservation": 1695.5,
-  "Monitoring": 1032.6
+  "Pollution control": 172.5,
+  "Conservation": 1710.1,
+  "Monitoring": 1017.7
  },
  "agreement_with_S1_pct": {
   "S1 Baseline (3-km stressor buffer)": 100.0,
   "S2 Environmental-flow allocation": 98.3,
-  "S3a Effective pollution control (no buffer)": 94.9,
-  "S3b Weak pollution control (5-km buffer)": 97.1,
-  "S4 Conservation-first": 58.0
+  "S3a Effective pollution control (no buffer)": 94.7,
+  "S3b Weak pollution control (5-km buffer)": 97.0,
+  "S4 Conservation-first": 57.8
  },
  "S1_by_zone_km2": {
   "Freshwater (abeshirin)": {
-   "Water management": 61.3,
-   "Re-vegetation": 2.3,
-   "Pollution control": 8.4,
-   "Conservation": 59.8,
-   "Monitoring": 242.5
+   "Water management": 61.2,
+   "Re-vegetation": 2.2,
+   "Pollution control": 12.2,
+   "Conservation": 60.4,
+   "Monitoring": 238.4
   },
   "Brackish (labeabeshur)": {
    "Water management": 7.6,
@@ -64,11 +64,11 @@
    "Monitoring": 91.9
   },
   "Protected area (hefazatshode)": {
-   "Water management": 347.3,
-   "Re-vegetation": 9.2,
-   "Pollution control": 3.7,
-   "Conservation": 277.2,
-   "Monitoring": 1417.6
+   "Water management": 348.8,
+   "Re-vegetation": 9.4,
+   "Pollution control": 8.2,
+   "Conservation": 282.4,
+   "Monitoring": 1422.6
   }
  },
  "S1_by_county_km2": {
@@ -82,9 +82,9 @@
   "شادگان": {
    "Water management": 345.8,
    "Re-vegetation": 8.1,
-   "Pollution control": 53.3,
-   "Conservation": 241.7,
-   "Monitoring": 1177.7
+   "Pollution control": 58.0,
+   "Conservation": 247.0,
+   "Monitoring": 1167.8
   },
   "آبادان": {
    "Water management": 65.8,
@@ -95,17 +95,17 @@
   }
  },
  "pollution_buffer_sensitivity_km2": {
-  "1 km": 72.1,
-  "2 km": 124.6,
-  "3 km": 172.7,
-  "4 km": 220.0,
-  "5 km": 270.3
+  "1 km": 75.7,
+  "2 km": 129.4,
+  "3 km": 177.6,
+  "4 km": 226.0,
+  "5 km": 278.4
  },
  "domain_km2": 3374.3,
  "sugarcane_proxy_km2": 20.4,
  "drainage_effect": {
-  "PC_with_drainage_km2": 172.7,
-  "PC_urban_rail_only_km2": 164.9,
+  "PC_with_drainage_km2": 177.6,
+  "PC_urban_rail_only_km2": 169.8,
   "PC_from_drainage_only_km2": 7.8,
   "agreement_with_without_pct": 99.77
  }
