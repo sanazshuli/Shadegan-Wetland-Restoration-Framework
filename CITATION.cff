@@ -16,6 +16,6 @@ keywords:
   - Google Earth Engine
   - uncertainty analysis
   - scenario planning
-license: "LicenseRef-Proprietary"
+license: "MIT"
 version: "2.1 (revision, December 2026)"
 date-released: "2026-12-13"

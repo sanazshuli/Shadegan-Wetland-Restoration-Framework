@@ -111,6 +111,10 @@ Shapefiles supplied with the 2011 integrated management plan project (Department
 
 Contact: Sanaz Shuli — sanazshuli@gmail.com
 
+## License
+
+The code (Earth Engine and Python scripts) is released under the [MIT License](LICENSE), so it can be rerun, checked and reused freely. The license covers the code, result tables and figures in this repository only. The planning layers of the 2011 Shadegan Wetland integrated management plan and the digitized habitat-sensitivity map belong to the Department of Environment and are not part of this repository (see *Data availability* above); public satellite data remain under the terms of their providers.
+
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff). Please cite the article once it is published.
