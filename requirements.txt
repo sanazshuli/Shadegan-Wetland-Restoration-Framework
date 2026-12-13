@@ -3,4 +3,6 @@ scipy>=1.11
 pandas>=2.0
 matplotlib>=3.8
 tifffile>=2023.1
+imagecodecs>=2023.1   # needed by tifffile for the DEFLATE/predictor-3 GeoTIFFs exported by Earth Engine
+scikit-image>=0.21   # polygon rasterization of county boundaries in strategy.py
 pillow>=10.0

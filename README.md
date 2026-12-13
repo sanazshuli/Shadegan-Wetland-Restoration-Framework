@@ -75,7 +75,7 @@ The habitat-sensitivity map (Appendix 2 of the plan) was georeferenced and digit
 
 ### Software
 
-Python ≥ 3.10 with `numpy`, `scipy`, `pandas`, `matplotlib`, `tifffile` and `pillow` (see `requirements.txt`). The analysis was run with Python 3.13, numpy 2, scipy 1.18 and matplotlib 3.10. No GIS library is required. A Google Earth Engine account is needed only for step 1.
+Python ≥ 3.10 with `numpy`, `scipy`, `pandas`, `matplotlib`, `tifffile` (with `imagecodecs`), `scikit-image` and `pillow` (see `requirements.txt`). The analysis was run with Python 3.13, numpy 2, scipy 1.18 and matplotlib 3.10. No GIS library is required. A Google Earth Engine account is needed only for step 1.
 
 ## Data availability
 
