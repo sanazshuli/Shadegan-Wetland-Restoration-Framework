@@ -168,6 +168,18 @@ if __name__ == '__main__':
 
 
 # ---------------- study area (vector layers) ----------------
+def read_shp(path):
+    """Minimal reader for polygon shapefiles: returns [(part_starts, flat_xy), ...]."""
+    import struct
+    b = open(path, 'rb').read(); pos = 100; out = []
+    while pos < len(b):
+        _, ln = struct.unpack('>ii', b[pos:pos + 8]); c = b[pos + 8:pos + 8 + 2 * ln]; pos += 8 + 2 * ln
+        if struct.unpack('<i', c[:4])[0] in (5, 15, 25):
+            n_p, n_pt = struct.unpack('<ii', c[36:44])
+            parts = struct.unpack('<%di' % n_p, c[44:44 + 4 * n_p])
+            out.append((parts, struct.unpack('<%dd' % (2 * n_pt), c[44 + 4 * n_p:44 + 4 * n_p + 16 * n_pt])))
+    return out
+
 def fig_study_area():
     import pickle
     from matplotlib.patches import Polygon as MPoly
@@ -208,6 +220,13 @@ def fig_study_area():
             c = np.array([48.664, 30.651]) if i == 1 else p.mean(0)
             if EXT[0] < c[0] < EXT[1] and EXT[2] < c[1] < EXT[3]:
                 ax.plot(*c, marker='s', ms=3.2, mfc='white', mec='k', mew=0.7, zorder=6)
+    # names of the towns that can be identified unambiguously from their position
+    for name, (x, y), (dx, dy), ha in [('Ahvaz', (48.691, 31.314), (0.04, 0.0), 'left'),
+                                       ('Shadegan', (48.664, 30.651), (-0.04, 0.0), 'right'),
+                                       ('Bandar Mahshahr', (49.187, 30.557), (0.04, 0.02), 'left'),
+                                       ('Bandar Imam Khomeini', (49.082, 30.438), (0.04, -0.03), 'left')]:
+        ax.text(x + dx, y + dy, name, fontsize=6.5, ha=ha, va='center', zorder=8,
+                bbox=dict(boxstyle='round,pad=0.12', fc='white', ec='none', alpha=0.75))
     ax.set_xlim(EXT[0], EXT[1]); ax.set_ylim(EXT[2] - 0.08, EXT[3]); ax.set_aspect(ASPECT)
     ax.set_xticks([48.5, 49.0, 49.5]); ax.set_yticks([30.25, 30.75, 31.25])
     ax.set_xticklabels(['48.5°E', '49.0°E', '49.5°E']); ax.set_yticklabels(['30.25°N', '30.75°N', '31.25°N'])
@@ -229,7 +248,23 @@ def fig_study_area():
          Line2D([], [], color='k', lw=0.8, ls=(0, (4, 1.5)), label='Railways'),
          Line2D([], [], color='#555555', lw=0.6, ls='--', label='County boundaries'),
          Line2D([], [], marker='s', ls='none', ms=3.2, mfc='white', mec='k', mew=0.7, label='Cities')]
-    fig.legend(handles=h, loc='center left', bbox_to_anchor=(0.67, 0.55), frameon=False, handlelength=2.2, handleheight=1.1, labelspacing=0.7)
+    fig.legend(handles=h, loc='upper left', bbox_to_anchor=(0.67, 0.98), frameon=False, handlelength=2.2, handleheight=1.1, labelspacing=0.55)
+    # location inset: Iran, its provinces and Khuzestan (boundaries supplied by the first author, WGS 84)
+    ins = fig.add_axes([0.70, 0.03, 0.27, 0.27])
+    for parts, pts in read_shp(R + 'shapefiles/iran/Iran.shp'):
+        xy = np.array(pts).reshape(-1, 2)
+        for a, b in zip(parts, list(parts[1:]) + [len(xy)]):
+            ins.fill(xy[a:b, 0], xy[a:b, 1], fc='#f0f0f0', ec='#444444', lw=0.5, zorder=1)
+    for k, (parts, pts) in enumerate(read_shp(R + 'shapefiles/iran/Sotan_iran.shp')):
+        xy = np.array(pts).reshape(-1, 2)
+        for a, b in zip(parts, list(parts[1:]) + [len(xy)]):
+            ins.fill(xy[a:b, 0], xy[a:b, 1], fc='#bdbdbd' if k == 4 else 'none', ec='#888888', lw=0.25, zorder=2)
+    ins.add_patch(plt.Rectangle((EXT[0], EXT[2]), EXT[1] - EXT[0], EXT[3] - EXT[2], fc='none', ec='#c0392b', lw=1.0, zorder=3))
+    ins.text(53.5, 32.5, 'IRAN', fontsize=6.5, ha='center', va='center', fontweight='bold', color='#333333')
+    ins.text(49.6, 32.2, 'Khuzestan', fontsize=5.5, ha='right', va='bottom', color='#333333')
+    ins.set_xlim(43.8, 63.6); ins.set_ylim(24.8, 40.0); ins.set_aspect(1 / np.cos(np.deg2rad(32.5)))
+    ins.set_xticks([]); ins.set_yticks([])
+    for s in ins.spines.values(): s.set_linewidth(0.6)
     save(fig, 'Fig_study_area', 'Study area, hydrological zones and planning layers')
 
 # ---------------- framework diagram ----------------

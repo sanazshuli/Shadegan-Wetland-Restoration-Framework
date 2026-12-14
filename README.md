@@ -110,6 +110,7 @@ Shapefiles supplied with the 2011 integrated management plan project (Department
 | `abadanbnd`, `shadegnbnd` | County boundaries of Abadan and Shadegan | polygon | 1 each | Lambert Conformal Conic (Iran) |
 | `sensitivity_2011_clean.gpkg` | Habitat-sensitivity map (plan Appendix 2), digitized by the first author; field `level` 1 low – 4 very high | polygon | 29 | UTM zone 39N |
 | `sensitivity_2011_filled.gpkg` | The same map after `fill_sensitivity_gaps.py` (text and symbol gaps filled) | polygon | 29 | UTM zone 39N |
+| `shapefiles/iran/Iran.shp`, `shapefiles/iran/Sotan_iran.shp` | National and provincial boundaries of Iran (WGS 84), supplied by the first author; used only for the location inset of Fig. 1 | polygon | 1 / 56 | WGS 84 |
 
 Contact: Sanaz Shuli — sanazshuli@gmail.com
 
