@@ -269,7 +269,7 @@ def fig_sensitivity():
     src = open(spec.origin).read(); src = src[:src.index('o = np.load(R')]          # reader functions only
     ns = {'__file__': spec.origin}; exec(src, ns)
     from shpread import utm_inverse
-    feats = ns['read_gpkg_polygons'](R + 'sensitivity_2011_clean.gpkg')
+    feats = ns['read_gpkg_polygons'](R + 'sensitivity_2011_filled.gpkg')
     SEN = {4: ('Very high', '#6e1f0a'), 3: ('High', '#c9531c'), 2: ('Medium', '#f0a742'), 1: ('Low', '#f7e3a1')}
     L = np.load(R + 'layers_raster.npz')
     samp = (DX * 111.32, DX * 111.32 * np.cos(np.deg2rad(30.8)))

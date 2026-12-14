@@ -2,11 +2,11 @@
  "n_polygons": 29,
  "sens_area_km2_grid": {
   "Very high": 1535.0,
-  "High": 2688.6,
+  "High": 2689.2,
   "Medium": 224.5,
   "Low": 592.0
  },
- "sens_total_km2_grid": 5040.1,
+ "sens_total_km2_grid": 5040.6,
  "domain_in_sens_pct": 72.2,
  "IoU_sens_protected": 0.62,
  "priority_by_sensitivity": {
@@ -18,7 +18,7 @@
    "robustHigh_km2": 71.8
   },
   "High": {
-   "domain_km2": 997.7,
+   "domain_km2": 997.8,
    "High%": 14.5,
    "Medium%": 62.9,
    "Low%": 22.6,
@@ -39,7 +39,7 @@
    "robustHigh_km2": 31.4
   },
   "Outside map": {
-   "domain_km2": 937.0,
+   "domain_km2": 936.9,
    "High%": 10.9,
    "Medium%": 83.3,
    "Low%": 5.8,
@@ -59,7 +59,7 @@
    "RV": 3.7,
    "PC": 23.4,
    "CS": 162.0,
-   "MO": 668.6
+   "MO": 668.7
   },
   "Medium": {
    "WM": 43.0,
@@ -80,7 +80,7 @@
    "RV": 4.9,
    "PC": 141.0,
    "CS": 16.3,
-   "MO": 710.5
+   "MO": 710.4
   }
  },
  "WM_in_VH_or_H_pct": 62.9,
@@ -89,9 +89,9 @@
  "MO_in_VH_or_H_pct": 50.5,
  "robustHigh_in_VH_or_H_pct": 60.0,
  "archived_proxy_vs_official_sensitivity": {
-  "mapped_area_in_study_area_km2": 3575.8,
+  "mapped_area_in_study_area_km2": 3575.9,
   "agreement_pct_of_mapped_area": 76.7,
-  "official_VH_or_H_km2": 2898.1,
+  "official_VH_or_H_km2": 2898.2,
   "of_which_proxy_high_km2": 2695.3,
   "official_M_or_L_km2": 677.7,
   "of_which_proxy_high_km2_": 584.9,
@@ -105,7 +105,7 @@
    [
     191.9,
     0.1,
-    1408.2
+    1408.3
    ],
    [
     45.1,
@@ -118,13 +118,5 @@
     405.5
    ]
   ]
- },
- "S1_conservation_zone_from_official_sensitivity_map": {
-  "Water management": 459.1,
-  "Re-vegetation": 15.0,
-  "Pollution control": 177.6,
-  "Conservation": 329.7,
-  "Monitoring": 2393.0,
-  "agreement_with_S1_pct": 97.61
  }
 }

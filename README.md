@@ -65,11 +65,12 @@ python revision_2026/python/holdout.py
 python revision_2026/python/fix_city_layer.py
 python revision_2026/python/strategy.py
 python revision_2026/python/strategy_uncertainty.py
-python revision_2026/python/sensitivity_compare_vector.py work/sensitivity_2011_clean.gpkg
+python revision_2026/python/fill_sensitivity_gaps.py work/sensitivity_2011_clean.gpkg work/sensitivity_2011_filled.gpkg
+python revision_2026/python/sensitivity_compare_vector.py work/sensitivity_2011_filled.gpkg
 python revision_2026/python/figures.py
 ```
 
-`results/` is written into the working folder. Running the scripts on the exports used for the manuscript reproduces the files in `revision_2026/results/`. The strategy and sensitivity-map results (`results_strategy_scenarios.json`, `results_sensitivity_map_comparison_vector.json`) and `figures/Fig_strategy_scenarios.*` come from a complete rerun of `prepare_inputs.py`, `fix_city_layer.py`, `strategy.py` and `sensitivity_compare_vector.py` on 13 December 2026, and all strategy numbers in the manuscript are taken from that run.
+`results/` is written into the working folder. Running the scripts on the exports used for the manuscript reproduces the files in `revision_2026/results/`. The strategy and sensitivity-map results (`results_strategy_scenarios.json`, `results_sensitivity_map_comparison_vector.json`) and `figures/Fig_strategy_scenarios.*` come from a complete rerun of `prepare_inputs.py`, `fix_city_layer.py`, `strategy.py` and `sensitivity_compare_vector.py` on 13 December 2026, and all strategy numbers in the manuscript are taken from that run. On 14 December 2026 the 138 interior gaps left by text and symbols in the digitized sensitivity map (each < 0.41 km², 6.7 km² in total) were filled with `fill_sensitivity_gaps.py`; `sensitivity_compare_vector.py` and Fig. A1 were rerun on the filled layer, which changed 2 cells of the wetland domain and none of the reported percentages.
 
 The habitat-sensitivity map (Appendix 2 of the plan) was georeferenced and digitized by the first author in QGIS 3.44: first-order polynomial on four intersections of the map's 50-km UTM grid; classes extracted from the legend colours; line and label pixels assigned to the nearest class; legend swatches removed and slivers < 0.2 km² merged (29 polygons, 4,996 km²). An independent check at five sharp features gave a root mean square error of 211 m (range 110–309 m). `sensitivity_map.py` and `results_sensitivity_map_comparison.json` document an earlier colour-threshold digitization that is no longer used in the manuscript.
 
@@ -108,6 +109,7 @@ Shapefiles supplied with the 2011 integrated management plan project (Department
 | `shahrestanbnd` | Counties (Bandar Mahshahr, Shadegan, Abadan) | polygon | 3 | Lambert Conformal Conic (Iran) |
 | `abadanbnd`, `shadegnbnd` | County boundaries of Abadan and Shadegan | polygon | 1 each | Lambert Conformal Conic (Iran) |
 | `sensitivity_2011_clean.gpkg` | Habitat-sensitivity map (plan Appendix 2), digitized by the first author; field `level` 1 low – 4 very high | polygon | 29 | UTM zone 39N |
+| `sensitivity_2011_filled.gpkg` | The same map after `fill_sensitivity_gaps.py` (text and symbol gaps filled) | polygon | 29 | UTM zone 39N |
 
 Contact: Sanaz Shuli — sanazshuli@gmail.com
 
