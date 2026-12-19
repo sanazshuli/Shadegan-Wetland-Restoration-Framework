@@ -2,7 +2,7 @@
 
 **Audit, rebuild and test of a satellite-based restoration screen for Shadegan Wetland, Iran**
 
-This repository accompanies the manuscript *"Auditing and rebuilding a satellite-based restoration screen for Shadegan Wetland, Iran: reproducibility, uncertainty and conditional management scenarios"* (Shuli & Sharghi, under revision at *Wetlands*, manuscript WELA-D-26-00390).
+This repository accompanies the manuscript *"Auditing and rebuilding a satellite-based restoration screen for Shadegan Wetland, Iran: reproducibility, uncertainty and conditional management scenarios"* (Shuli & Sharghi, under review at *Wetlands* after revision, manuscript WELA-D-26-00390).
 
 It contains two parts:
 
