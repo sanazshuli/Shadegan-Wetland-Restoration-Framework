@@ -9,17 +9,7 @@ It contains two parts:
 | Folder | Content |
 |---|---|
 | [`revision_2026/`](revision_2026) | **Current analysis.** Earth Engine scripts, Python code, result tables and figures of the revised manuscript (November–December 2026). |
-| [`archive_2025_submission/`](archive_2025_submission) and the files in the repository root (`scripts/`, `notebooks/`, `data/`, `*.png`) | **Archived workflow** of the original submission (2025). Kept unchanged so that the audit can be checked. See the corrections listed below before using any of it. |
-
-## Corrections to the archived workflow
-
-The revision recovered and reran the archived Earth Engine code ([`archive_2025_submission/Codes_project_Shadegan_archived_2025.ipynb`](archive_2025_submission)). The audit established that:
-
-- The land-cover classifier used the official ESA WorldCover codes (80 water, 90 herbaceous wetland, 40 cropland, 50 built-up). The wrong codes (10, 70 and 100) occur only in the **priority rules**. Correcting them changes 2.0% of cells.
-- The NDVI/NDWI clause of the priority rules was written in the inverted direction. Writing it as intended raises the High class from 45% to 86% of the study area.
-- The NDVI-trend transformation is recoverable: inverted min–max scaling over the study area (`revision_2026/results/normalization_minmax.csv`). The High clause corresponds to a raw slope below 3.4 × 10⁻⁴ yr⁻¹.
-- **Only a Random Forest** was used for land cover. The statement in the earlier README and manuscript that RF and SVM were compared was an error.
-- The strategy class "General Restoration" had no training samples. The reported 98.1% accuracy (Kappa 0.971) measures agreement with rule-derived labels and is not evidence of ecological accuracy. The revised analysis therefore maps the rules directly and does not use a classifier.
+| [`archive_2025_submission/`](archive_2025_submission) and the files in the repository root (`scripts/`, `notebooks/`, `data/`, `*.png`) | **Archived workflow** of the original submission (2025). Kept unchanged for reference; see [`docs/ARCHIVED_WORKFLOW_NOTES.md`](docs/ARCHIVED_WORKFLOW_NOTES.md) before using any of it. |
 
 ## Revised workflow (`revision_2026/`)
 
